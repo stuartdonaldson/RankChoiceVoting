@@ -87,6 +87,7 @@ Each run also overwrites the ballot sheet's own `[Results]` section with the sam
 
 - `script/WebApp.js` — `doGet`/`doPost` router (`cmd=ballot`, `cmd=admin`, `cmd=api`, `cmd=version`).
 - `script/BallotModel.js` — the sheet-layout model described above; every other file reads/writes ballots through this module.
+- `docs/sign-in.md` — Google sign-in via NUUC-Dispatch: lifetime, storage, audiences per env, operator secret.
 - `script/webAdmin.js` — admin RPCs (list, create, analysis, edit) for the static front end.
 - `script/webBallot.js` — respondent-facing ballot RPCs and the JSON `action=` routes.
 - `static-pages/src/index.html` — the UI (voter and admin); the legacy HtmlService pages were retired (rcballot-719).

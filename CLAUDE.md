@@ -192,7 +192,8 @@ writes nothing.
 
 ## Architecture Overview
 
-_Add a brief overview of your project architecture_
+Static page on GitHub Pages plus an Apps Script `?cmd=api` JSON backend. Optional Google sign-in
+(SIT and NUUC only) goes through NUUC-Dispatch; see this project's `docs/sign-in.md`.
 
 ## Conventions & Patterns
 

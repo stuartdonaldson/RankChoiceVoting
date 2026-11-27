@@ -749,7 +749,8 @@
   // ======================================================================
   var DISPATCH_ = (STATIC_DISPATCH_ && STATIC_DISPATCH_.url && STATIC_DISPATCH_.clientId && STATIC_DISPATCH_.aud)
     ? STATIC_DISPATCH_ : null;
-  // SIT and PROD share one origin (f3go30.github.io), so storage is scoped to this build's audience.
+  // SIT and NUUC share one origin (nuuc-it.github.io; gas-project.json staticHosts), so storage is
+  // scoped to this build's audience. F3 (f3go30.github.io) has no sign-in. See docs/sign-in.md.
   var AUTH_KEY_ = 'rcvAuth.v1:' + (DISPATCH_ ? DISPATCH_.aud : '');
   var AUTH_RENEW_SKEW_ = 300;
   // email comes from Dispatch's verified response; name/picture are decoded from the GIS
