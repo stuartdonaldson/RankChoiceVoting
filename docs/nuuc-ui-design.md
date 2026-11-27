@@ -16,7 +16,7 @@ theme-selection reference code, §17 governance. Where they disagree, ui-framewo
 ## Themes per env
 
 `THEME` in `tools/static-pages.js`: `sit` = northlake, `nuuc` = northlake (rcballot-gk3, Communications
-palette approved), `prod` = f3 (its own palette, fonts and icons; unchanged, and guarded by
+palette approved), `f3` = f3 (its own palette, fonts and icons; unchanged, and guarded by
 `test/test_static_themes.js`). Each theme is one CSS module in `static-pages/src/themes/`, scoped to
 `html[data-theme="<name>"]`; a module never names another theme. The stamped page links only its
 env's module (`themeCssLink_`).
@@ -53,5 +53,5 @@ A theme opts in with `--app-shell: 1`; only northlake does. Without it the heade
   breakpoint. Signed out: a "Sign in" toggle opens a panel holding Google's button. Signed in:
   avatar or initials; name, email and Sign out only in the panel.
 - Icons: Lucide outline paths inline in `SHELL_ICONS_`; `shellIconize_` swaps the emoji only when the
-  shell is on, so PROD keeps its emoji. Nothing loads at runtime.
-- Auth: static `index.html` on SIT and NUUC (optional Google sign-in via NUUC-Dispatch). PROD has none.
+  shell is on, so F3 keeps its emoji. Nothing loads at runtime.
+- Auth: static `index.html` on SIT and NUUC (optional Google sign-in via NUUC-Dispatch). F3 has none.

@@ -229,7 +229,7 @@ function handleAdminPost_(e) {
 
   // setWebappUrl is handled BEFORE the secret gate: it only stores the running deployment's
   // own exec URL (non-sensitive, idempotent) and is called by tools/manage-deployments.js on
-  // every PROD deploy — on a fresh project the admin secret isn't bootstrapped yet, so gating
+  // every F3 deploy — on a fresh project the admin secret isn't bootstrapped yet, so gating
   // it would deadlock the very first deploy's URL stamp.
   if (payload.action === 'setWebappUrl') {
     var stampUrl = ScriptApp.getService().getUrl();

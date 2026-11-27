@@ -11,7 +11,7 @@
  *
  * Never invoked on its own in normal use — tools/manage-deployments.js chains
  * build -> publish -> assertPublishedBuild as required post-deploy steps of
- * `pnpm run deploy:sit` / `:prod` / `:nuuc`, so the published page and the deployment it calls can
+ * `pnpm run deploy:sit` / `:f3` / `:nuuc`, so the published page and the deployment it calls can
  * never diverge.
  *
  *   node -e "require('./tools/static-pages.js').build('sit')"     # build only, no publish
@@ -44,16 +44,16 @@ const project = JSON.parse(fs.readFileSync(path.join(ROOT, 'gas-project.json'), 
 // env -> the APP_DEPLOY_TARGET / BUILD_INFO.env value that env's deploy stamps. These are the
 // deploy labels from manage-deployments.js's targets, and gas-static refuses to build an env whose
 // declared deployTarget disagrees with what is currently stamped.
-const DEPLOY_TARGET = { sit: 'SIT', prod: 'PROD', nuuc: 'NUUC' };
+const DEPLOY_TARGET = { sit: 'SIT', f3: 'F3', nuuc: 'NUUC' };
 
 // env -> design language. Each design language is its own CSS module,
 // static-pages/src/themes/<theme>.css, copied to every env's dist/ as an asset; the stamped page
-// links only its env's module and sets data-theme to match. prod carries the F3 tactical language
+// links only its env's module and sets data-theme to match. f3 carries the F3 tactical language
 // (docs/f3-dl-idea.md); sit and nuuc use the Northlake Digital Design System Option A (DevStandard
 // ui-framework/ 03; rcballot-gk3 moved nuuc off the retired nuuc theme). A page-content choice, so
 // it stays here rather than in gas-project.json, and is expressed through gas-static's generic
 // `placeholders` map — the package deliberately does not know about themes.
-const THEME = { sit: 'northlake', prod: 'f3', nuuc: 'northlake' };
+const THEME = { sit: 'northlake', f3: 'f3', nuuc: 'northlake' };
 const THEMES_DIR = 'static-pages/src/themes';
 
 /**
@@ -102,7 +102,7 @@ function devContact_() {
 /**
  * NUUC-Dispatch sign-in settings for env (rcballot-dx3), from gas-project.json
  * envs.<env>.dispatch — committed, non-secret project truth (GAS-Core adr/0004). An env without a
- * `dispatch` block (prod) stamps null, which the page reads as "sign-in off"; so does any empty
+ * `dispatch` block (f3) stamps null, which the page reads as "sign-in off"; so does any empty
  * field (the page checks), which is how an env builds before its Dispatch target is registered.
  *
  * @param {string} env
@@ -152,7 +152,7 @@ function liveUrl_(env) {
 module.exports = runStatic({
   root: ROOT,
   // Must match this project's entry in BOTH host repos' PUBLISHERS.md ownership maps
-  // (f3go30/static-pages for sit/prod, nuuc-it/Static for nuuc): gas-static refuses a publish to a
+  // (f3go30/static-pages for f3 at ballot/prod, nuuc-it/Static for sit and nuuc): gas-static refuses a publish to a
   // folder registered to another project.
   projectName: 'RankChoiceVoting',
   srcDir: 'static-pages/src',

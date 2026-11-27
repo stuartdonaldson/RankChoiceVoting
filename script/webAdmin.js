@@ -188,7 +188,7 @@ function getAdminEditData(id) {
     descriptionLinkText: config['Description-Link-Text'] || '',
     descriptionLinkUrl: config['Description-Link-URL'] || '',
     adminOnlyNotes: config['Admin-Only-Notes'] || '',
-    // rcballot-dx3.3: only reaches a caller the admin rule allowed. enabled=false (PROD, or no
+    // rcballot-dx3.3: only reaches a caller the admin rule allowed. enabled=false (F3, or no
     // assertion key) means sign-in is off here and the page shows no admin controls.
     admins: access.admins,
     access: { enabled: access.enabled, claimed: access.claimed, signedInEmail: access.email,

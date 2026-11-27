@@ -1909,7 +1909,7 @@ function _readBallotView_(sheet) {
 /**
  * Plans the "labels on the marker row" repair: a legacy Responses layout where the
  * [Responses] marker row carries Name|Weight|Comment in cols B-D and the header row below
- * holds Date + candidate names with B-D blank (live: Ballot-ABC-2026-7 on SIT and PROD).
+ * holds Date + candidate names with B-D blank (live: Ballot-ABC-2026-7 on SIT and F3).
  * Each marker-row cell (col B on) whose text is a fixed Responses label missing from the
  * header, sitting above a blank header cell, is planned to move down into that cell. Pure.
  *

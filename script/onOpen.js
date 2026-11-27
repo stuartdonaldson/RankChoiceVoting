@@ -71,7 +71,7 @@ function showAbout() {
 
 /**
  * Returns the deployed web app's exec URL — WEBAPP_URL is set authoritatively
- * by tools/manage-deployments.js after each PROD deploy (via doPost
+ * by tools/manage-deployments.js after each F3 deploy (via doPost
  * setWebappUrl in WebApp.js). Falls back to ScriptApp.getService().getUrl(),
  * which only resolves correctly when called from inside a running web app
  * request, not from the spreadsheet-bound editor context — so on a project

@@ -34,7 +34,7 @@
  * flush() itself before every return path).
  *
  * Every entry is stamped by log() itself with `version` (APP_VERSION) and `target`
- * (APP_DEPLOY_TARGET, e.g. SIT/PROD) from version.js, so SIT and PROD runs stay
+ * (APP_DEPLOY_TARGET, e.g. SIT/F3) from version.js, so SIT and F3 runs stay
  * distinguishable in one shared Axiom dataset without depending on every call site
  * to add it.
  *
@@ -47,7 +47,7 @@
  * Maps GasLogger entries to Axiom ingest rows. Pure — no GAS globals — so it's
  * unit testable in Node. execId/runId are this project's correlation fields
  * (set by GasLogger.init()); included only when present on the entry. version/target
- * are stamped by GasLogger.log() onto every entry so SIT vs PROD runs are always
+ * are stamped by GasLogger.log() onto every entry so SIT vs F3 runs are always
  * distinguishable in a shared dataset, without depending on every call site to add it;
  * fallbackVersion only covers entries built before that existed.
  * @param {Array<Object>} entries - Entries as built by GasLogger.log() (ts, tag, data, execId, runId?, version?, target?).

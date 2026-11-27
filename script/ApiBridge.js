@@ -116,8 +116,8 @@ function handleApiPost_(e) {
  * HtmlService — see WebApp.js doGet) is published for the currently deployed target. Each
  * target's static content is hosted on a *sibling* GitHub Pages repo, not this one, published by
  * gas-static as a required post-deploy step of every tools/manage-deployments.js deploy —
- * f3go30/static-pages at ballot/{sit,prod}/ for SIT/PROD, nuuc-it/Static at pub/ballot/ for NUUC
- * (NUUC is one environment, so there is no sit/prod split there).
+ * f3go30/static-pages at ballot/prod/ for F3, nuuc-it/Static at pub/ballot-sit/ for SIT and pub/ballot/ for NUUC
+ * (the F3 folder keeps its historical name "prod").
  *
  * This used to hardcode those three URLs, and was the THIRD copy of them: the other two were
  * tools/manage-deployments.js's STATIC_ENTRY_BASE_URL and tools/publish-static-pages.js's

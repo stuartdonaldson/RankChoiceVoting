@@ -151,8 +151,8 @@ test('missing key Script Property -> not enabled: assertion ignored, no auth fie
   assert.ok(!('auth' in res));
 });
 
-test('PROD target has no audience -> disabled even with a key present', () => {
-  const t = loadApp({ target: 'PROD' });
+test('F3 target has no audience -> disabled even with a key present', () => {
+  const t = loadApp({ target: 'F3' });
   assert.equal(t.app.rcvAssertionAud_(), '');
   assert.equal(t.app.rcvIdentityEnabled_(), false);
 });
@@ -359,8 +359,8 @@ test('destructive RPCs on an unclaimed ballot: signed-in non-admin told to claim
   });
 });
 
-test('not Dispatch-enabled (no key; PROD): every admin RPC refused for anonymous and signed-in callers', () => {
-  [{ key: false }, { target: 'PROD' }].forEach((opts) => {
+test('not Dispatch-enabled (no key; F3): every admin RPC refused for anonymous and signed-in callers', () => {
+  [{ key: false }, { target: 'F3' }].forEach((opts) => {
     [false, true].forEach((claimed) => {
       gatedCalls('b1').forEach(([name, args]) => {
         [null, ALICE].forEach((who) => {
@@ -378,7 +378,7 @@ test('not Dispatch-enabled (no key; PROD): every admin RPC refused for anonymous
 test('operator secret in the envelope allows every admin RPC (claimed, unclaimed, sign-in off); a wrong one does not', () => {
   // adminSaveAdmins/adminClaimBallot are identity-bound (need a verified email): not operator paths.
   const identityBound = ['adminSaveAdmins', 'adminClaimBallot'];
-  [{}, { target: 'PROD' }].forEach((opts) => {
+  [{}, { target: 'F3' }].forEach((opts) => {
     [false, true].forEach((claimed) => {
       gatedCalls('b1').forEach(([name, args]) => {
         if (identityBound.includes(name)) return;
@@ -400,7 +400,7 @@ test('no request context (e.g. google.script.run): admin RPCs refused', () => {
   newBallot(t, 'b1');
   assert.throws(() => t.app.adminClearResponses('b1', 'b1'), /^Error: Not authorized/);
   assert.throws(() => t.app.getAdminEditData('b1'), /^Error: Not authorized/);
-  const off = loadApp({ target: 'PROD' });
+  const off = loadApp({ target: 'F3' });
   newBallot(off, 'b1');
   assert.throws(() => off.app.adminSaveTitle('b1', 'x'), /^Error: Not authorized/);
 });
@@ -471,7 +471,7 @@ test('analysis: anonymous refused with sign-in message; any signed-in caller all
     });
   });
   // rcballot-goe: sign-in off refuses results too (respondent names); the operator is allowed everywhere.
-  const off = loadApp({ target: 'PROD' });
+  const off = loadApp({ target: 'F3' });
   newBallot(off, 'b1');
   assert.match(call(off.app, 'getAdminAnalysisData_', ['b1']).error, /^Not authorized: viewing results needs Google sign-in/);
   assert.equal(outcome(call(off.app, 'getAdminAnalysisData_', ['b1'], null, null, OP_SECRET)), 'allowed');
@@ -500,7 +500,7 @@ test('admin list (rcballot-goe): unclaimed hidden from anonymous; sign-in off hi
   assert.equal(call(t.app, 'getAdminListData_', []).result[0].canAdmin, false);
   assert.equal(call(t.app, 'getAdminListData_', []).result[0].adminNotes, '');
   assert.equal(call(t.app, 'getAdminListData_', [], BOB).result[0].canAdmin, true);
-  const off = loadApp({ target: 'PROD' });
+  const off = loadApp({ target: 'F3' });
   newBallot(off, 'b1');
   off.app._adminWriteConfigUnchecked_('b1', { 'Admin-Only-Notes': 'notes' });
   const anon = call(off.app, 'getAdminListData_', []).result[0];
@@ -533,7 +533,7 @@ test('request log scrubbing redacts the envelope and an admins list', () => {
 });
 
 // ---------------------------------------------------------------- static build (placeholders)
-test('prod build stamps no sign-in; sit/nuuc stamp their Dispatch audience', () => {
+test('f3 build stamps no sign-in; sit/nuuc stamp their Dispatch audience', () => {
   const { stampSource_ } = require('gas-static/lib/stamp.js');
   const staticPages = require('../tools/static-pages.js');
   const src = fs.readFileSync(path.join(__dirname, '..', 'static-pages', 'src', 'index.html'), 'utf8');
@@ -542,8 +542,8 @@ test('prod build stamps no sign-in; sit/nuuc stamp their Dispatch audience', () 
   // The page loads GIS only from script (withGis_), never via a static <script src> tag.
   assert.ok(!/<script[^>]+gsi\/client/.test(src));
   const stampFor = (env) => stampSource_(src, { [token]: `var STATIC_DISPATCH_ = ${JSON.stringify(staticPages.dispatchFor_(env))};` });
-  assert.ok(stampFor('prod').includes('var STATIC_DISPATCH_ = null;'));
-  assert.equal(staticPages.dispatchFor_('prod'), null);
+  assert.ok(stampFor('f3').includes('var STATIC_DISPATCH_ = null;'));
+  assert.equal(staticPages.dispatchFor_('f3'), null);
   assert.equal(staticPages.dispatchFor_('sit').aud, 'rcballot-test');
   assert.equal(staticPages.dispatchFor_('nuuc').aud, 'rcballot');
   // The page treats any empty field as sign-in off: the sign-in bars start hidden and

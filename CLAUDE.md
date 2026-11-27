@@ -59,7 +59,7 @@ This project is **pnpm-only** (`only-allow pnpm`). Never use `npm` or `npx`.
 pnpm install
 pnpm test            # deterministic node suites — must pass outright
 pnpm run test:live-sit   # live smoke tests against the SIT deployment
-pnpm run usage [--hours N|--days N] [--env sit|prod|nuuc]   # who used the app, doing what, when (Axiom)
+pnpm run usage [--hours N|--days N] [--env sit|f3|nuuc]   # who used the app, doing what, when (Axiom)
 ```
 
 ## Deploying
@@ -75,13 +75,13 @@ package and cutting a new `gas-deploy-vX.Y.Z` tag, not editing these two files. 
 
 ```bash
 pnpm run deploy:sit    # bump build + stamp SIT  + push to envs.sit.scriptId
-pnpm run deploy:prod   # bump patch + stamp PROD + push to envs.prod.scriptId
+pnpm run deploy:f3     # bump patch + stamp F3 + push to envs.f3.scriptId (deploy:prod kept as an alias)
 pnpm run deploy:nuuc   # bump patch + stamp NUUC + push to envs.nuuc.scriptId
 ```
 
-### Release version reuse (PROD, NUUC)
+### Release version reuse (F3, NUUC)
 
-PROD and NUUC are two deployments of one release, so back-to-back deploys of the same code report
+F3 and NUUC are two deployments of one release, so back-to-back deploys of the same code report
 the same version. Before `runCli`, `tools/manage-deployments.js` (`releaseArgv_`) checks the
 annotated tag `v<package.json version>`:
 
@@ -111,7 +111,7 @@ webapp itself reports the exact version **and** target just stamped:
 - **No secret required.** `cmd=version` is routed ahead of the `cmd=admin` branch in both
   `doGet` and `doPost`, so it answers on an `ANYONE_ANONYMOUS` deployment and before
   `ADMIN_SHARED_SECRET` is ever bootstrapped. Do not move it behind the secret gate.
-- The **target** check is what catches a deploy landing in the wrong environment — SIT, PROD and
+- The **target** check is what catches a deploy landing in the wrong environment — SIT, F3 and
   NUUC share one version counter, so a version match alone would not.
 - On mismatch the deploy fails (non-zero exit) with expected-vs-actual, but still prints the
   summary so you can see what *is* deployed.
@@ -169,8 +169,8 @@ It is never run on its own: `manage-deployments.js` chains **build → publish �
 assertPublishedBuild** as *required* post-deploy hooks, so the page and the backend it calls ship as
 one release and a disagreement fails the deploy.
 
-Three env keys (`sit`, `prod`, `nuuc`) across **two** host repos — `f3go30/static-pages` at
-`ballot/{sit,prod}`, `nuuc-it/Static` at `pub/ballot`. Both carry a `PUBLISHERS.md` ownership map,
+Three env keys (`sit`, `f3`, `nuuc`) across **two** host repos — `f3go30/static-pages` at
+`ballot/prod` (f3), `nuuc-it/Static` at `pub/ballot-sit` (sit) and `pub/ballot` (nuuc). Both carry a `PUBLISHERS.md` ownership map,
 and a publish to a folder registered to another project is refused (GAS-Core `adr/0003`).
 Registering a new folder is a reviewed edit **in the host repo**, first.
 

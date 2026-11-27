@@ -8,10 +8,10 @@
  * answers before its secret gate, and the bootstrapSecret convenience.
  *
  * Usage:
- *   node tools/callWebapp.js <action> [--env sit|prod|nuuc] [--body '{"key":"val"}']
+ *   node tools/callWebapp.js <action> [--env sit|f3|nuuc] [--body '{"key":"val"}']
  *
  * Examples:
- *   node tools/callWebapp.js setWebappUrl --env prod
+ *   node tools/callWebapp.js setWebappUrl --env f3
  *   node tools/callWebapp.js bootstrapSecret --env sit
  *   node tools/callWebapp.js getSheet --body '{"sheetName":"Ballot-Test123"}'
  */
@@ -40,7 +40,7 @@ const UNGATED_ACTIONS = new Set(['bootstrapSecret', 'setWebappUrl']);
  */
 const ENV_MAP = {
   sit:  { deploymentIdKey: 'sitDeploymentId',  secretKey: 'sitAdminSecret',  adminSecretKey: 'sitAdminSecret'  },
-  prod: { deploymentIdKey: 'prodDeploymentId', secretKey: 'prodAdminSecret', adminSecretKey: 'prodAdminSecret' },
+  f3:   { deploymentIdKey: 'f3DeploymentId', secretKey: 'f3AdminSecret', adminSecretKey: 'f3AdminSecret' },
   nuuc: { deploymentIdKey: 'nuucDeploymentId', secretKey: 'nuucAdminSecret', adminSecretKey: 'nuucAdminSecret', authKey: 'nuucAuth' },
 };
 

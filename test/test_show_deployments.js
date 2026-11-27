@@ -10,13 +10,13 @@ const { collect_, render_ } = require('../tools/show-deployments.js');
 const project = {
   envs: {
     sit:  { scriptId: 'S-SIT',  sheetId: 'SHEET-SIT' },
-    prod: { scriptId: 'S-PROD', sheetId: 'SHEET-PROD' },
+    f3: { scriptId: 'S-F3', sheetId: 'SHEET-F3' },
     nuuc: { scriptId: 'S-NUUC', sheetId: 'SHEET-NUUC' },
   },
 };
 const targets = {
   sit:  { label: 'SIT',  emoji: '🧪', deploymentIdKey: 'sitDeploymentId' },
-  prod: { label: 'PROD', emoji: '🚀', deploymentIdKey: 'prodDeploymentId' },
+  f3: { label: 'F3', emoji: '🚀', deploymentIdKey: 'f3DeploymentId' },
   nuuc: { label: 'NUUC', emoji: '⛪', deploymentIdKey: 'nuucDeploymentId' },
 };
 const liveUrl = (env) => `https://pages.example/${env}/`;
@@ -37,27 +37,27 @@ async function run_(settings, backend, page) {
   // AC 1, 2 — every env, in gas-project.json order, with every URL and both versions.
   {
     const { records, text } = await run_(
-      { sitDeploymentId: 'D-SIT', prodDeploymentId: 'D-PROD', nuucDeploymentId: 'D-NUUC' },
+      { sitDeploymentId: 'D-SIT', f3DeploymentId: 'D-F3', nuucDeploymentId: 'D-NUUC' },
       {
         'D-SIT':  { version: '0.1.7.3', target: 'SIT' },
-        'D-PROD': { version: '0.1.7',   target: 'PROD' },
+        'D-F3': { version: '0.1.7',   target: 'F3' },
         'D-NUUC': { version: '0.1.8',   target: 'NUUC' },
       },
       {
         'https://pages.example/sit/version.json':  { version: '0.1.7.3', env: 'sit' },
-        'https://pages.example/prod/version.json': { version: '0.1.7',   env: 'prod' },
+        'https://pages.example/f3/version.json': { version: '0.1.7',   env: 'f3' },
         'https://pages.example/nuuc/version.json': { version: '0.1.8',   env: 'nuuc' },
       },
     );
-    assert.deepEqual(records.map(r => r.env), ['sit', 'prod', 'nuuc']);
+    assert.deepEqual(records.map(r => r.env), ['sit', 'f3', 'nuuc']);
     const nuuc = records[2];
     assert.equal(nuuc.spreadsheet, 'https://docs.google.com/spreadsheets/d/SHEET-NUUC/edit');
     assert.equal(nuuc.adminPage, 'https://pages.example/nuuc/?cmd=admin');
     assert.equal(nuuc.webapp, 'https://script.google.com/macros/s/D-NUUC/exec');
     assert.deepEqual(nuuc.warnings, []);
-    assert.ok(text.indexOf('SIT') < text.indexOf('PROD') && text.indexOf('PROD') < text.indexOf('NUUC'));
-    assert.match(text, /Spreadsheet:\s+https:\/\/docs\.google\.com\/spreadsheets\/d\/SHEET-PROD\/edit/);
-    assert.match(text, /Admin page:\s+https:\/\/pages\.example\/prod\/\?cmd=admin/);
+    assert.ok(text.indexOf('SIT') < text.indexOf('F3') && text.indexOf('F3') < text.indexOf('NUUC'));
+    assert.match(text, /Spreadsheet:\s+https:\/\/docs\.google\.com\/spreadsheets\/d\/SHEET-F3\/edit/);
+    assert.match(text, /Admin page:\s+https:\/\/pages\.example\/f3\/\?cmd=admin/);
     assert.match(text, /Backend:\s+v0\.1\.8 \(NUUC\)/);
     assert.match(text, /Static page:\s+v0\.1\.7\.3 \(sit\)/);
     assert.doesNotMatch(text, /⚠️/);
@@ -67,10 +67,10 @@ async function run_(settings, backend, page) {
   // and the other envs still print.
   {
     const { records, text } = await run_(
-      { prodDeploymentId: 'D-PROD', nuucDeploymentId: 'D-NUUC' },
+      { f3DeploymentId: 'D-F3', nuucDeploymentId: 'D-NUUC' },
       { 'D-NUUC': { version: '0.1.8', target: 'NUUC' } },
       {
-        'https://pages.example/prod/version.json': new Error('Request timeout'),
+        'https://pages.example/f3/version.json': new Error('Request timeout'),
         'https://pages.example/nuuc/version.json': { version: '0.1.8', env: 'nuuc' },
       },
     );
@@ -85,19 +85,19 @@ async function run_(settings, backend, page) {
   // AC 4 — a backend or page serving another env's build is flagged, as is backend/page skew.
   {
     const { records } = await run_(
-      { sitDeploymentId: 'D-SIT', prodDeploymentId: 'D-PROD', nuucDeploymentId: 'D-NUUC' },
+      { sitDeploymentId: 'D-SIT', f3DeploymentId: 'D-F3', nuucDeploymentId: 'D-NUUC' },
       {
-        'D-SIT':  { version: '0.1.7.3', target: 'PROD' },
-        'D-PROD': { version: '0.1.7',   target: 'PROD' },
+        'D-SIT':  { version: '0.1.7.3', target: 'F3' },
+        'D-F3': { version: '0.1.7',   target: 'F3' },
         'D-NUUC': { version: '0.1.8',   target: 'NUUC' },
       },
       {
         'https://pages.example/sit/version.json':  { version: '0.1.7.3', env: 'sit' },
-        'https://pages.example/prod/version.json': { version: '0.1.6',   env: 'prod' },
+        'https://pages.example/f3/version.json': { version: '0.1.6',   env: 'f3' },
         'https://pages.example/nuuc/version.json': { version: '0.1.8',   env: 'sit' },
       },
     );
-    assert.match(records[0].warnings.join('\n'), /backend reports target PROD/);
+    assert.match(records[0].warnings.join('\n'), /backend reports target F3/);
     assert.match(records[1].warnings.join('\n'), /backend v0\.1\.7 but static page v0\.1\.6/);
     assert.match(records[2].warnings.join('\n'), /static page reports env sit/);
   }

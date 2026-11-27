@@ -85,7 +85,7 @@ const status = ['status', '--porcelain', '--', '.', ...STAMPED_EXCLUDES].join(' 
 {
   const targets = {
     sit:  { counter: 'build' },
-    prod: { counter: 'version' },
+    f3: { counter: 'version' },
     nuuc: { counter: 'version' },
   };
   const logs = [];
@@ -93,8 +93,8 @@ const status = ['status', '--porcelain', '--', '.', ...STAMPED_EXCLUDES].join(' 
   const reuse = () => fakeGit_({ [status]: '', [verify]: 'a\n', [diff]: '', [show]: JSON.stringify(PKG) });
 
   const base = ['node', 'manage-deployments.js'];
-  assert.deepEqual(releaseArgv_([...base, '--deploy-prod'], { targets, currentPkg: PKG, git: reuse(), log }),
-    [...base, '--deploy-prod', '--skip-bump']);
+  assert.deepEqual(releaseArgv_([...base, '--deploy-f3'], { targets, currentPkg: PKG, git: reuse(), log }),
+    [...base, '--deploy-f3', '--skip-bump']);
   assert.ok(logs.some(m => /reusing v0\.1\.8/.test(m)), 'decision is logged');
 
   const bumpGit = fakeGit_({ [status]: '', [verify]: new Error('no tag') });
@@ -110,8 +110,8 @@ const status = ['status', '--porcelain', '--', '.', ...STAMPED_EXCLUDES].join(' 
 
   // An explicit --skip-bump is the operator's call: honoured, not duplicated, still clean-checked.
   const explicit = fakeGit_({ [status]: '' });
-  assert.deepEqual(releaseArgv_([...base, '--deploy-prod', '--skip-bump'], { targets, currentPkg: PKG, git: explicit, log }),
-    [...base, '--deploy-prod', '--skip-bump']);
+  assert.deepEqual(releaseArgv_([...base, '--deploy-f3', '--skip-bump'], { targets, currentPkg: PKG, git: explicit, log }),
+    [...base, '--deploy-f3', '--skip-bump']);
 }
 
 console.log('test_release_version: all assertions passed');

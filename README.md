@@ -8,12 +8,12 @@ _Last updated: 2026-07-07_
 |---|---|---|---|
 | **SIT** | `0.1.2.2` | Staging / test | Yes (latest code) |
 | **NUUC** | `0.1.2` | Live ballot for NUUC preference voting | No — intentionally held back; not needed here right now |
-| **PROD (f3-ABC)** | _not yet deployed_ | Production for f3-ABC | Yes — this feature is intended for f3-ABC |
+| **F3 (f3-ABC)** | _not yet deployed_ | Production for f3-ABC | Yes — this feature is intended for f3-ABC |
 
 Notes:
-- The candidate **Link Text / Link URL** feature (added after `0.1.2`) is not deployed to NUUC and is not needed there for now. It is intended for the **PROD (f3-ABC)** deployment.
+- The candidate **Link Text / Link URL** feature (added after `0.1.2`) is not deployed to NUUC and is not needed there for now. It is intended for the **F3 (f3-ABC)** deployment.
 - NUUC's `0.1.2` uses the 2-column `Name | Details` Candidates header; the Responses-header alignment fix that shipped alongside the link feature applies only to the wider 4-column header, so NUUC is unaffected by that bug.
-- PROD (f3-ABC) still requires a one-time manual run of `authorizeExternalRequestScope()` in its Script Editor when first deployed.
+- F3 (f3-ABC) still requires a one-time manual run of `authorizeExternalRequestScope()` in its Script Editor when first deployed.
 
 ## Overview
 

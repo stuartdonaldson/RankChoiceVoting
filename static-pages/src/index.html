@@ -717,7 +717,7 @@
   var STATIC_WEBAPP_URL_ = null;
   var STATIC_DEV_CONTACT_ = null;
   // {url, clientId, aud} for NUUC-Dispatch sign-in, from gas-project.json envs.<env>.dispatch
-  // (tools/static-pages.js). null (PROD, or an unbuilt page) or any empty field = sign-in off.
+  // (tools/static-pages.js). null (F3, or an unbuilt page) or any empty field = sign-in off.
   var STATIC_DISPATCH_ = null;
 
   var params = new URLSearchParams(window.location.search);
@@ -894,7 +894,7 @@
     return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">' + SHELL_ICONS_[name] + '</svg>';
   }
   /** rcballot-7uy: on a theme that opts into the app shell (northlake) the button's emoji becomes a
-      Lucide SVG; every other theme (f3, PROD) keeps its emoji text untouched. */
+      Lucide SVG; every other theme (f3) keeps its emoji text untouched. */
   function shellIconize_(el, name) {
     if (!APP_SHELL_) return;
     el.textContent = '';

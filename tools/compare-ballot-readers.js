@@ -14,7 +14,7 @@
  * the fake sheet — i.e. what the respondent page / analysis will show once the admin edit
  * page has been opened. The repair steps that fired are listed per sheet.
  *
- * Usage: node tools/compare-ballot-readers.js [--env sit|prod|nuuc|all] [--old-rev <git rev>]
+ * Usage: node tools/compare-ballot-readers.js [--env sit|f3|nuuc|all] [--old-rev <git rev>]
  */
 'use strict';
 
@@ -24,7 +24,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const { createFakeSpreadsheet, createFakeGasGlobals } = require(path.join(ROOT, 'test', 'fakeGas'));
-const ENVS = ['sit', 'prod', 'nuuc'];
+const ENVS = ['sit', 'f3', 'nuuc'];
 
 const readWorking = (f) => fs.readFileSync(path.join(ROOT, 'script', f), 'utf8');
 const readAtRev = (rev) => (f) => require('child_process').execFileSync('git', ['show', rev + ':script/' + f], { cwd: ROOT, encoding: 'utf8' });
@@ -138,7 +138,7 @@ async function main() {
   const sel = i > -1 ? process.argv[i + 1] : 'all';
   const r = process.argv.indexOf('--old-rev');
   const oldRev = r > -1 ? process.argv[r + 1] : 'c9f060a';
-  if (sel !== 'all' && !ENVS.includes(sel)) { console.error('usage: --env sit|prod|nuuc|all'); process.exit(2); }
+  if (sel !== 'all' && !ENVS.includes(sel)) { console.error('usage: --env sit|f3|nuuc|all'); process.exit(2); }
   const { post } = require(path.join(ROOT, 'tools', 'callWebapp.js'));
   const s = require(path.join(ROOT, 'local.settings.json'));
   let total = 0, equal = 0, mutatedN = 0;

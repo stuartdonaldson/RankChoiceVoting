@@ -13,7 +13,7 @@
     "",
     "envs.<target>.dispatch (rcballot-dx3) = NUUC-Dispatch sign-in for that env's static page:",
     "url (Dispatch /exec), clientId (Google OAuth web client ID), aud (assertion audience). Stamped",
-    "into the page as STATIC_DISPATCH_ by tools/static-pages.js. Absent (prod) or any empty field =",
+    "into the page as STATIC_DISPATCH_ by tools/static-pages.js. Absent (f3) or any empty field =",
     "sign-in off. None is a secret; the matching HMAC key is a Script Property on each side."
   ],
 
@@ -24,7 +24,7 @@
       "static": { "host": "nuuc", "dest": "pub/ballot-sit" },
       "dispatch": { "url": "https://script.google.com/macros/s/AKfycbwmoOPRDThQWDzMPU5H-6aVzvnprYbIL8yjbhLX3wBbi89ZY7cRLc2_yoYUK1H8LcX3/exec", "clientId": "657771271619-8ebgf03k3rp872vlib3ibsktl9sk4ig1.apps.googleusercontent.com", "aud": "rcballot-test" }
     },
-    "prod": {
+    "f3": {
       "scriptId": "1NJRGvSY8SJw6dOU4d6CvWrIUNCNR-m1WsOddoAuOZ6q5PtWKFUDJNzyh",
       "sheetId": "1u_S9D68vHo6Z2qgG0hjRB65TaC-Q6JwA7CS59_0CPI4",
       "static": { "host": "f3", "dest": "ballot/prod" }

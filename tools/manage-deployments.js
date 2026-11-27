@@ -4,7 +4,7 @@
  * package (see its README, and best-practices/gas-deployment/RECOMMENDATION.md); this file is
  * only what is specific to this project.
  *
- *   pnpm run deploy:sit | deploy:prod | deploy:nuuc
+ *   pnpm run deploy:sit | deploy:f3 | deploy:nuuc
  *   node tools/manage-deployments.js --summary --env sit    # read-only, deploys nothing
  *   pnpm run deployments                                   # every env's URLs + live versions, no clasp
  *
@@ -74,12 +74,12 @@ const config = {
   describeDeployment: (version) => `v${version} RCV`,
 
   // NUUC and SIT run under the Northlake Google account (SIT moved there 2026-11-20 for NUUC-Dispatch
-  // sign-in, rcballot-dx3.1), hence nuucAuth; prod takes the default.
+  // sign-in, rcballot-dx3.1), hence nuucAuth; f3 takes the default.
   // No scriptIdKey/sheetIdKey: those are declared in gas-project.json now, and leaving the legacy
   // *Key indirection declared beside it would be the second mechanism adr/0004 argues against.
   targets: {
     sit:  { label: 'SIT',  emoji: '🧪', counter: 'build',   deploymentIdKey: 'sitDeploymentId', authKey: 'nuucAuth' },
-    prod: { label: 'PROD', emoji: '🚀', counter: 'version', deploymentIdKey: 'prodDeploymentId' },
+    f3:   { label: 'F3',   emoji: '🚀', counter: 'version', deploymentIdKey: 'f3DeploymentId' },
     nuuc: { label: 'NUUC', emoji: '⛪', counter: 'version', deploymentIdKey: 'nuucDeploymentId', authKey: 'nuucAuth' },
   },
 
@@ -96,7 +96,7 @@ const config = {
   extraRows: staticPipeline.summaryRows(),
 
   postDeploy: [
-    // Every deploy, not just PROD: each env is its own script project with its own WEBAPP_URL,
+    // Every deploy, not just F3: each env is its own script project with its own WEBAPP_URL,
     // and onOpen.js's menu reads it — the ScriptApp.getService().getUrl() fallback only resolves
     // inside a live web app request, not from the spreadsheet-bound editor.
     { name: 'Stamp WEBAPP_URL', run: ({ targetKey }) => call(`setWebappUrl --env ${targetKey}`),
@@ -129,9 +129,9 @@ const config = {
 };
 
 /**
- * Release-version reuse (rcballot-j56). PROD and NUUC are two deployments of one release, so a
+ * Release-version reuse (rcballot-j56). F3 and NUUC are two deployments of one release, so a
  * back-to-back deploy to both must report one version — gas-deploy's `counter: 'version'` bumps
- * the patch on every deploy, which made identical code read 0.1.7 on PROD and 0.1.8 on NUUC.
+ * the patch on every deploy, which made identical code read 0.1.7 on F3 and 0.1.8 on NUUC.
  *
  * Prototyped here ahead of a `counter: 'release'` mode in gas-deploy itself: the decision is made
  * before runCli and expressed through its existing `--skip-bump` flag, so no package change is

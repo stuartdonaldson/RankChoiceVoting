@@ -8,15 +8,15 @@
     "A fresh clone needs only the values below; every project identifier is already correct."
   ],
 
-  "claspAuth":  "<path to this project's clasp credential file for SIT/PROD, e.g. ~/.clasprc-rankchoicevoting.json — passed to clasp via the clasp_config_auth env var by tools/manage-deployments.js>",
-  "nuucAuth":   "<clasp credential file for the NUUC target's Google account (NUUC deploys under a separate account from SIT/PROD, so it has its own clasp login) — e.g. ~/.clasprc-nuuc.json>",
+  "claspAuth":  "<path to this project's clasp credential file for SIT/F3, e.g. ~/.clasprc-rankchoicevoting.json — passed to clasp via the clasp_config_auth env var by tools/manage-deployments.js>",
+  "nuucAuth":   "<clasp credential file for the NUUC target's Google account (NUUC deploys under a separate account from SIT/F3, so it has its own clasp login) — e.g. ~/.clasprc-nuuc.json>",
 
   "sitDeploymentId":  "<CACHE — written back automatically by tools/manage-deployments.js after each SIT deploy. Never hand-entered.>",
-  "prodDeploymentId": "<CACHE — written back automatically after each PROD deploy.>",
+  "f3DeploymentId": "<CACHE — written back automatically after each F3 deploy.>",
   "nuucDeploymentId": "<CACHE — written back automatically after each NUUC deploy.>",
 
   "sitAdminSecret":  "<SIT ADMIN_SHARED_SECRET — leave as empty string \"\" and let tools/callWebapp.js bootstrapSecret fill it in>",
-  "prodAdminSecret": "<PROD ADMIN_SHARED_SECRET — leave as empty string \"\" and let tools/callWebapp.js bootstrapSecret fill it in>",
+  "f3AdminSecret": "<F3 ADMIN_SHARED_SECRET — leave as empty string \"\" and let tools/callWebapp.js bootstrapSecret fill it in>",
   "nuucAdminSecret": "<NUUC ADMIN_SHARED_SECRET — leave as empty string \"\" and let tools/callWebapp.js bootstrapSecret fill it in>",
 
   "axiomDataset":    "<Axiom dataset name, e.g. ballots — used by tools/query-axiom.js and GasLogger.flush()>",
@@ -25,6 +25,6 @@
 
   "GAS_LOGGER_PARENT_FOLDER_ID": "<Drive folder ID or URL of the shared log root — set via the admin setScriptProperties action>",
 
-  "staticRepoPath":     "<local checkout path of the f3go30/static-pages repo (e.g. ../F3Static) — where the SIT/PROD static build is published. WHICH repo, and which folder within it, are declared in gas-project.json; only this machine's path to your checkout belongs here.>",
+  "staticRepoPath":     "<local checkout path of the f3go30/static-pages repo (e.g. ../F3Static) — where the SIT/F3 static build is published. WHICH repo, and which folder within it, are declared in gas-project.json; only this machine's path to your checkout belongs here.>",
   "nuucStaticRepoPath": "<local checkout path of the nuuc-it/Static repo (e.g. ../Static) — where the NUUC static build is published. Same split as above.>"
 }

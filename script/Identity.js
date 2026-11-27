@@ -10,7 +10,7 @@
  * holds the result for THIS request only. RPCs read it with rcvRequestIdentity_().
  *
  * ENABLEMENT: a deployment is Dispatch-enabled only when its stamped target maps to an audience
- * (SIT -> rcballot-test, NUUC -> rcballot; PROD -> none) AND that audience's key Script Property
+ * (SIT -> rcballot-test, NUUC -> rcballot; F3 -> none) AND that audience's key Script Property
  * exists. Not enabled: assertions are ignored, nobody is signed in, and every admin RPC is refused
  * (rcballot-goe: fail closed). Enabled but no/invalid assertion: the caller is anonymous.
  *
@@ -64,7 +64,7 @@ var RCV_ADMIN_DISABLED_ = 'Not authorized: ballot admin needs Google sign-in, wh
 // module-level var is request-scoped; rcvBeginRequest_ resets it first so nothing carries over.
 var rcvRequest_ = null;
 
-/** This deployment's assertion audience from its stamped target, or '' (PROD: not enabled). */
+/** This deployment's assertion audience from its stamped target, or '' (F3: not enabled). */
 function rcvAssertionAud_() {
   var target = '';
   if (typeof BUILD_INFO !== 'undefined' && BUILD_INFO && BUILD_INFO.env) target = BUILD_INFO.env;

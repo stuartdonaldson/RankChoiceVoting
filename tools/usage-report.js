@@ -3,7 +3,7 @@
  * usage-report.js — Who used the app, doing what, and when, from the Axiom log.
  *
  * Usage:
- *   node tools/usage-report.js [--since D | --hours N | --days N] [--env sit|prod|nuuc]
+ *   node tools/usage-report.js [--since D | --hours N | --days N] [--env sit|f3|nuuc]
  *                              [--tz ZONE] [--file PATH]
  *
  *   pnpm run usage                       # all envs, last 24h, grouped by env
@@ -22,7 +22,7 @@ const fs = require('fs');
 const path = require('path');
 const { query_, parseDuration_ } = require('./query-axiom.js');
 
-const ENV_ORDER = ['SIT', 'PROD', 'NUUC'];
+const ENV_ORDER = ['SIT', 'F3', 'NUUC'];
 const SMOKE_RE = /SmokeTest/i;
 const QUERY_LIMIT = 50000;
 const COLLAPSE_MS = 5 * 60 * 1000;
@@ -225,7 +225,7 @@ function printHelp_() {
   console.log(`usage-report.js — who used the app, doing what, when (from Axiom).
 
 Usage:
-  node tools/usage-report.js [--since D | --hours N | --days N] [--env sit|prod|nuuc]
+  node tools/usage-report.js [--since D | --hours N | --days N] [--env sit|f3|nuuc]
                              [--tz ZONE] [--file PATH]
 
 Options:
